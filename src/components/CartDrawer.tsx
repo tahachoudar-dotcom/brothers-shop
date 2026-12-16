@@ -10,7 +10,8 @@ const CartDrawer = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
 
   if (!isOpen) return null;
 
-  const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);const originalSubtotal = cartItems.reduce((acc, item: any) => {
+const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+const originalSubtotal = cartItems.reduce((acc, item: any) => {
   const unitOriginal = item.compareAtPrice || item.originalPrice || Math.round(item.price / 0.55);
   return acc + (unitOriginal * item.quantity);
 }, 0);
