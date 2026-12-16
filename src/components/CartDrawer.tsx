@@ -10,7 +10,10 @@ const CartDrawer = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
 
   if (!isOpen) return null;
 
-  const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+  const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);const originalSubtotal = cartItems.reduce((acc, item: any) => {
+  const unitOriginal = item.compareAtPrice || item.originalPrice || Math.round(item.price / 0.55);
+  return acc + (unitOriginal * item.quantity);
+}, 0);
 
   return (
     <div className="fixed inset-0 z-[999]">
@@ -34,7 +37,9 @@ const CartDrawer = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                     <button onClick={() => updateQuantity(index, item.quantity - 1)} className="w-8 h-8 border rounded-lg flex items-center justify-center">-</button>
                     <span>{item.quantity}</span>
                     <button onClick={() => updateQuantity(index, item.quantity + 1)} className="w-8 h-8 border rounded-lg flex items-center justify-center">+</button>
-                  </div>
+                  </div><span className="text-xs line-through text-red-500">
+  {(item.compareAtPrice || item.originalPrice || Math.round(item.price / 0.55)) * item.quantity} MAD
+</span>
                 </div>
                 <div className="text-right">
                     <p className="font-bold">{item.price * item.quantity} MAD</p>
@@ -59,9 +64,15 @@ const CartDrawer = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
            )}
         </div>
 
-        {/* Summary */}
-        {cartItems.length > 0 && (
-            <div className="mt-8 border-t pt-6 space-y-4">
+        <div className="flex items-center justify-between text-xl font-bold">
+  <p>{lang === 'ar' ? 'المجموع' : lang === 'fr' ? 'Total' : 'Total'}</p>
+  <div className="flex items-center gap-2">
+    <span className="text-sm font-medium line-through text-red-500">
+      {originalSubtotal} MAD
+    </span>
+    <p>{subtotal} MAD</p>
+  </div>
+</div>
                 <p className="text-sm text-center">{lang === 'ar' ? 'توصيل سريع خلال 24 ساعة في المغرب' : lang === 'fr' ? 'Livraison express 24h au Maroc' : 'Fast 24h delivery in Morocco'}</p>
                 <div className="flex justify-between text-xl font-bold">
                     <p>{lang === 'ar' ? 'المجموع' : lang === 'fr' ? 'Total' : 'Total'}</p>
