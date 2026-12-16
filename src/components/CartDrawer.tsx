@@ -74,11 +74,7 @@ const originalSubtotal = cartItems.reduce((acc, item: any) => {
     <p>{subtotal} MAD</p>
   </div>
 </div>
-                <p className="text-sm text-center">{lang === 'ar' ? 'توصيل سريع خلال 24 ساعة في المغرب' : lang === 'fr' ? 'Livraison express 24h au Maroc' : 'Fast 24h delivery in Morocco'}</p>
-                <div className="flex justify-between text-xl font-bold">
-                    <p>{lang === 'ar' ? 'المجموع' : lang === 'fr' ? 'Total' : 'Total'}</p>
-                    <p>{subtotal} MAD</p>
-                </div>
+</div>
                 <button
                 className="w-full bg-[#9B111E] text-white py-4 mt-2 font-bold text-lg rounded-lg hover:bg-red-800 transition"
                 onClick={() => window.location.href = '/checkout'}
